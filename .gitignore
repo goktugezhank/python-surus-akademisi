@@ -1,0 +1,4 @@
+# Kullanılmayan ham asset paketleri (GitHub Pages'i hafif tutmak için)
+assets/
+.DS_Store
+Thumbs.db
