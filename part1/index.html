@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python Sürüş Akademisi</title>
+<link rel="stylesheet" href="styles.css?v=8">
+<body>
+<script>
+if(location.protocol==='file:'){
+ document.addEventListener('DOMContentLoaded',()=>{
+  document.body.innerHTML='<main class="offline"><h1>Akademiyi yerel sunucuda aç</h1><p>Oyun klasöründe terminali açıp <code>py -m http.server 8000 --bind 127.0.0.1</code> komutunu çalıştır. Ardından <a href="http://127.0.0.1:8000/">oyuna git</a>. İnternet bağlantısı gerekmez.</p></main>'
+ })
+}
+</script>
+<header class="topbar">
+ <div class="brand"><svg width="30" height="26" viewBox="0 0 38 32" fill="currentColor" aria-hidden="true"><path d="M0 28 10 2h5L5 28zm9 0L19 2h5L14 28zm9 0L28 2h10L28 28z"/></svg><span>Python Sürüş Akademisi</span></div>
+ <div class="topbar-lesson" id="crumb" hidden><button id="back" class="ghost">‹ Dersler</button><strong id="lesson"></strong></div>
+ <div class="spacer"></div>
+ <div class="xp" title="Toplam puan"><span id="score">0</span> XP</div>
+ <button id="player-btn" class="ghost player-chip" title="Karakteri değiştir"><span id="player-mini" class="chip-face" aria-hidden="true"></span><span id="player-label" class="chip-name"></span></button>
+ <button id="report" class="ghost">Sertifika</button>
+</header>
+
+<main id="hub">
+ <section class="hero">
+  <canvas id="vista" width="480" height="270" aria-hidden="true"></canvas>
+  <div class="hero-panel">
+   <h1>Kodunla sür,<br>şehri öğren.</h1>
+   <p class="lede">Dokuz derste Python'a girişten döngülere. Yazdığın her satır, aşağıdaki arabayı gerçekten hareket ettirir.</p>
+   <div class="odometer"><strong id="count"></strong><span id="percent"></span></div>
+   <div class="track" aria-hidden="true"><div id="bar"></div></div>
+   <button class="primary" id="resume">Sürüşe devam et</button>
+  </div>
+ </section>
+ <section class="route">
+  <div class="route-head"><h2>Güzergâh</h2><div id="tabs" role="tablist" aria-label="Konu filtresi"></div></div>
+  <ol id="cards"></ol>
+ </section>
+</main>
+
+<main hidden id="cockpit">
+ <aside class="pane brief" id="side-panel">
+  <div class="pane-head"><span id="lesson-code"></span><div class="stepper"><button id="prev" aria-label="Önceki ders">&lt;</button></div><button id="replay" class="ghost replay">Diyaloğu aç</button></div>
+  <section id="task">
+   <h3>Görev <span id="topic-tag" class="tag"></span></h3>
+   <p id="objective"></p>
+   <ul id="steps"></ul>
+   <div class="helps">
+    <details id="tips"><summary>İpucu göster</summary><p id="hint"></p></details>
+    <details id="guide"><summary>Nasıl yapılır?</summary><p id="guide-text"></p></details>
+   </div>
+  </section>
+ </aside>
+
+ <section class="pane arena">
+  <div class="stage"><canvas id="road" width="480" height="270"></canvas><button id="full" class="ghost stage-btn">Tam ekran</button></div>
+  <div id="hud"></div>
+  <div class="console">
+   <div class="console-head"><h3>Konsol</h3><div id="feedback" role="status"></div></div>
+   <pre id="output"></pre>
+  </div>
+ </section>
+
+ <section class="pane" id="editor">
+  <div id="inputs"></div>
+  <div class="code"><pre id="nums" aria-hidden="true"></pre><textarea aria-label="Python kodu" spellcheck="false" wrap="off" maxlength="20000" id="source"></textarea></div>
+  <div class="actions"><button class="primary" id="run" title="Ctrl + Enter">Çalıştır</button><button id="reset">Sıfırla</button></div>
+ </section>
+
+ <div id="dialogue-overlay" class="off" tabindex="-1" role="dialog" aria-modal="true" aria-label="Görev diyaloğu">
+  <div class="dlg-box">
+   <div class="dlg-portrait" id="dlg-portrait" aria-hidden="true"></div>
+   <div class="dlg-main">
+    <b id="dlg-name"></b>
+    <p id="dlg-text"></p>
+    <div class="dlg-foot"><span id="dlg-step" class="dlg-step"></span><span class="spacer"></span><button id="dlg-skip">Geç</button><button id="dlg-next" class="primary">İleri →</button></div>
+   </div>
+  </div>
+ </div>
+</main>
+
+<dialog id="player-dialog" aria-labelledby="player-title">
+ <h2 id="player-title">Sürücünü seç</h2>
+ <input id="player-name" maxlength="24" placeholder="Adını yaz..." aria-label="Sürücü adı" autocomplete="off">
+ <div class="pick-row" role="radiogroup" aria-label="Karakter">
+  <button type="button" id="pick-girl" class="pick" role="radio" aria-checked="true"><span class="pick-art" id="pick-girl-art" aria-hidden="true"></span><b>Kız</b></button>
+  <button type="button" id="pick-boy" class="pick" role="radio" aria-checked="false"><span class="pick-art" id="pick-boy-art" aria-hidden="true"></span><b>Erkek</b></button>
+ </div>
+ <div class="actions"><button class="primary" id="save-player">Yola çık!</button></div>
+</dialog>
+
+<dialog id="certificate"><p class="cert-kicker">Python Sürüş Akademisi</p><h2 id="heading"></h2>
+ <input id="student" aria-label="Ad soyad" placeholder="Adın ve soyadın" maxlength="45">
+ <div id="stats"></div><div id="records"></div>
+ <div class="actions"><button class="primary" id="print">Yazdır / PDF kaydet</button><button id="close">Kapat</button></div></dialog>
+<script type="module" src="js/app.js?v=16"></script>
+</body></html>
